@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>BizArena · 拾光便利店</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ec;color:#173632;font:14px/1.55 "Microsoft YaHei",system-ui,sans-serif;font-variant-numeric:tabular-nums}button,input,select,textarea{font:inherit;color:inherit;border:1px solid #ced8cf;border-radius:9px;background:white;padding:8px 12px;min-width:0}button,select{cursor:pointer}button{font-weight:600;transition:.15s}button:hover:enabled{border-color:#157665;box-shadow:0 2px 0 #143f3825;transform:translateY(-1px)}button:disabled{opacity:.48;cursor:default}button:focus-visible,input:focus,textarea:focus,select:focus{outline:3px solid #ffbe60}header{background:#113e38;color:white}nav,main{max-width:1220px;margin:auto;padding:0 20px}nav,.row,.tools,.brand,.tabs{display:flex;align-items:center;gap:10px}nav{height:60px}.brand{font:bold 23px Arial;letter-spacing:-1px}.brand span{color:#ffbf69}.shop{border-left:1px solid #ffffff40;padding-left:17px;margin-left:7px;letter-spacing:2px}.push{margin-left:auto}nav button{background:transparent;color:#fff;border-color:#ffffff45;font-size:13px;padding:6px 11px}#save{font-size:12px;color:#bde1cd}.top{margin:15px 0;flex-wrap:wrap}h1,h2,h3,p{margin:0}h1{font-size:25px;line-height:1.2}h1 b{font:bold 36px Arial}small,.muted{color:#607670;font-size:12px}.top small{font-size:15px}#weather{background:#ffe3ac;border-radius:18px;padding:5px 13px;font-weight:bold}.track{display:flex;gap:3px;margin-left:6px}.track i{width:6px;height:16px;background:#d7dfd5;border-radius:2px}.track .past{background:#278576}.track .now{background:#f28a43}.panel{background:#fffef9;border:1px solid #dce1d6;border-radius:16px;box-shadow:0 3px 0 #18372d06;overflow:hidden}.metrics{display:grid;grid-template-columns:repeat(5,1fr);padding:12px 0;margin-bottom:14px}.metrics div{padding-left:22px;border-left:1px solid #e1e6dd}.metrics div:first-child{border:none}.metrics b{display:block;font:bold 23px/1.35 Arial;letter-spacing:-.6px}.green{color:#107663}.bad{color:#b64827}.grid{display:grid;grid-template-columns:1.12fr 1fr;gap:14px}.scene{display:flex;flex-direction:column}.art{width:100%;flex:1;background:#b9dcd5;display:grid;align-items:center;position:relative}.art svg{display:block;width:100%}.tag{position:absolute;left:15px;top:14px;background:#fffef9ec;padding:5px 11px;border-radius:9px;font-size:12px;font-weight:bold}.summary{padding:13px 18px;min-height:79px}.summary p{font-size:13px;margin-top:4px}.desk,.section{padding:17px 19px}h2{font-size:18px}.tabs{gap:2px;background:#eef1e9;border-radius:10px;padding:3px}.tabs button{font-size:13px;padding:5px 12px;border:none;background:none}.tabs .on,.primary{background:#126e60;color:white;border-color:transparent}.note{font-size:12px;color:#41675f;margin:8px 0}table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:right}th{font-weight:normal;color:#63766e;font-size:12px}td,th{padding:7px 4px;border-bottom:1px solid #e7ebe3}td:first-child,th:first-child{text-align:left}td input{width:74px;text-align:center;padding:6px 2px;font-weight:bold}td small{display:block}.dot{display:inline-block;width:9px;height:9px;border-radius:4px;margin-right:6px}.bill{margin:10px 0;font-size:13px}.bill b{font-size:16px}.cta{background:#ffae58;border-color:#ffae58;color:#292f25;font-size:16px;flex:1;padding:11px}.tools{gap:7px;flex-wrap:wrap}.tools button{padding:7px 10px;font-size:13px}.tools .cta{font-size:16px;padding:10px}.bottom{margin:15px 0 32px;grid-template-columns:1fr 1.1fr}.section h2{margin-bottom:7px}#chart svg{display:block;width:100%}.scroll{overflow:auto}dialog{border:0;border-radius:18px;color:inherit;background:#fffef9;padding:22px;width:min(640px,94vw);max-height:90dvh}dialog::backdrop{background:#10292599}dialog h2{margin-bottom:12px}dialog p,dialog h3{margin:9px 0}textarea{width:100%;resize:vertical;font:13px/1.5 monospace}#msg{font-size:12px;min-height:20px;margin:5px 0}#body button{margin:4px 2px}#body table{font-size:13px}.close{float:right}#loglist{max-height:32vh;overflow:auto}#loglist button{padding:4px 8px}#loglist .selected{background:#d7eee4}.legend{font-size:12px}.legend b{margin-left:10px}#seed{font:12px monospace;color:#527269}
+@media(max-width:970px){.grid{grid-template-columns:1fr 1fr}.desk,.section{padding:12px}.track{display:none}.metrics div{padding-left:10px}.metrics b{font-size:19px}.tools button{padding:7px}.tabs button{padding:5px 7px}td input{width:58px}}
+@media(max-width:810px){nav,main{padding:0 10px}.grid{grid-template-columns:1fr;gap:10px}.shop,#seed{display:none}nav{gap:5px;height:52px}nav button{padding:5px 7px;font-size:12px}.brand{font-size:19px;gap:5px}.brand svg{width:28px}#save{font-size:10px}.metrics{grid-template-columns:repeat(3,1fr);row-gap:6px;padding:8px 0;margin-bottom:9px}.metrics div:nth-child(4){grid-column:span 2;border:none}.metrics b{font-size:17px}.top{gap:6px;margin:9px 0}.top select{font-size:12px;padding:7px 4px}h1{font-size:16px}h1 b{font-size:24px}#weather{font-size:12px;padding:4px 7px}.art svg{max-height:260px}.summary{padding:9px 12px;min-height:0}.tag{top:7px;left:7px;font-size:10px}.desk{padding:12px}td,th{padding:6px 2px}.tools .cta{min-width:125px}.bill{gap:4px}.bottom{margin-top:10px}.row{flex-wrap:wrap}dialog{padding:14px}}
+@media(max-width:390px){#save{max-width:44px}.tools{gap:4px}.tools button{font-size:12px}.tools .cta{font-size:14px}.metrics b{font-size:15px}.top small{font-size:12px}td input{width:51px}}
+</style>
+<header><nav><div class="brand"><svg width="35" height="35" viewBox="0 0 36 36"><path fill="#fff6da" d="M4 13h28v19H4z"/><path fill="#ffae58" d="M5 4h26l4 10q-4 7-9 0-4 7-8 0-4 7-9 0-5 7-8 0Z"/><path fill="#113e38" d="M9 21h8v11H9zm12 0h7v6h-7z"/></svg><div>Biz<span>Arena</span></div></div><b class="shop">拾光便利店</b><span class="push" id="save"></span><button id="help">玩法</button><button id="ledger">账本</button><button id="reset">重开</button></nav></header>
+<main>
+<div class="row top"><h1 id="day"></h1><span id="weather"></span><div class="track" id="track"></div><span class="push" id="seed"></span><select id="shock" aria-label="当日场景"><option value="normal">自然场景</option><option value="hot">插入高温</option><option value="delay">供应商延迟</option></select></div>
+<div id="metrics" class="metrics panel"></div>
+<div class="grid">
+<section class="panel scene"><div class="art" id="art"></div><div class="summary" id="summary"></div></section>
+<section class="panel desk">
+<div class="row"><h2>今日经营</h2><div class="tabs push"><button id="manual">手动</button><button id="auto">自动店长</button><button id="ani">Ani 建议 ↗</button></div></div>
+<div class="note" id="reason"></div>
+<table><thead><tr><th>商品 / 成本</th><th>现货</th><th>在途</th><th>售价 ¥</th><th>补货量</th></tr></thead><tbody id="goods"></tbody></table>
+<div class="row bill"><span>采购 <b id="spend"></b></span><span class="push">扣款后现金 <b id="left"></b></span></div>
+<div class="muted" id="hint"></div><div id="msg" role="status"></div>
+<div class="tools"><button class="cta" id="go"></button><button id="fast">自动跑完</button><button id="why">决策依据</button></div>
+</section></div>
+<div class="grid bottom"><section class="panel section"><div class="row"><h2>净资产走势</h2><div class="push legend"><b class="green">━━ 本店</b><b style="color:#aa681e">┄┄ 固定规则</b></div></div><div id="chart"></div></section>
+<section class="panel section"><div class="row"><h2>同场对照</h2><button class="push" id="export">导出 JSON ↓</button></div><div id="compare" class="scroll"></div><p class="note">固定规则按 (s, S) 补货。两店共用种子、天气与事件，缺货按未满足件数统计。</p></section></div>
+</main>
+<dialog id="modal"><button class="close" id="close">关闭 ×</button><h2 id="title"></h2><div id="body"></div></dialog>
+<script id="engine">
+"use strict";
+const Game=(()=>{
+const items=[
+ {name:"冰茶",cost:300,min:350,max:950,base:600,avg:15,s:14,S:38,color:"#288877"},
+ {name:"饭团",cost:500,min:550,max:1450,base:900,avg:12,s:11,S:30,color:"#eb8646"},
+ {name:"牛奶",cost:400,min:450,max:1150,base:750,avg:10,s:9,S:25,color:"#699ccd"}];
+const initial=60000,fee=6000,stock=[22,18,15],map=f=>items.map(f),sum=a=>a.reduce((x,y)=>x+y,0),value=a=>sum(map((p,i)=>a[i]*p.cost));
+function check(ok,msg="数据格式错误"){if(!ok)throw Error(msg)}
+function integer(n,l,h){return Number.isSafeInteger(n)&&n>=l&&n<=h}
+function triple(a){return Array.isArray(a)&&a.length===3&&[0,1,2].every(i=>Object.hasOwn(a,i))}
+function start(seed){
+ check(integer(seed,1,999999999),"种子须为 1–999999999 的整数");
+ return {seed,day:1,cash:initial,on:[...stock],way:[0,0,0],profit:0,miss:0,assets:initial+value(stock),history:[]}
+}
+function draw(seed,d,k){
+ let x=seed^Math.imul(d,0x9e3779b1)^Math.imul(k+7,0x85ebca6b);
+ x=Math.imul(x^(x>>>16),0x7feb352d);x=Math.imul(x^(x>>>15),0x846ca68b);
+ return ((x^(x>>>16))>>>0)/4294967296
+}
+function open(a,shock){
+ check(a.day<=30,"已完成 30 天");check(["normal","hot","delay"].includes(shock),"场景无效");
+ const w=draw(a.seed,a.day,0),e=draw(a.seed,a.day,1);
+ const weather=shock==="hot"||w<.23?"高温":w<.47?"雨天":"晴天",delay=shock==="delay"||e<.1,market=e>.78;
+ const factor=map((p,i)=>(weather==="高温"?[1.6,.95,1.1]:weather==="雨天"?[.7,.85,.9]:[1,1,1])[i]*(market?1.35:1));
+ return {day:a.day,shock,weather,delay,market,factor,cash:a.cash,on:map((p,i)=>a.on[i]+(delay?0:a.way[i])),way:delay?[...a.way]:[0,0,0],history:a.history}
+}
+function validate(v,x){
+ check(x&&typeof x==="object"&&Object.keys(x).sort().join()==="price,qty"&&triple(x.price)&&triple(x.qty),"仅接受 price、qty 两组各 3 个整数");
+ items.forEach((p,i)=>{
+ check(integer(x.price[i],p.min,p.max),p.name+"售价超出范围或不是整数分");
+ check(integer(x.qty[i],0,60),p.name+"补货须为 0–60 的整数")
+ });
+ const bill=value(x.qty);check(bill<=Math.max(0,v.cash),"采购金额超过可用现金");return bill
+}
+const response=(p,r)=>Math.exp(-2.25*(r/p.base-1));
+function settle(a,shock,x){
+ const v=open(a,shock),bill=validate(v,x),{price,qty}=x;
+ const demand=map((p,i)=>Math.round(p.avg*v.factor[i]*response(p,price[i])*(.65+.7*draw(a.seed,v.day,i+2))));
+ const sold=map((p,i)=>Math.min(demand[i],v.on[i])),on=map((p,i)=>v.on[i]-sold[i]),way=map((p,i)=>v.way[i]+qty[i]);
+ const sales=sum(map((p,i)=>price[i]*sold[i])),cogs=value(sold),profit=sales-cogs-fee,cash=v.cash-bill+sales-fee,assets=cash+value(on)+value(way),miss=sum(demand)-sum(sold);
+ const row={day:v.day,shock,weather:v.weather,market:v.market,delay:v.delay,factor:v.factor,opening:v.on,held:v.way,price:[...price],qty:[...qty],bill,demand,sold,sales,cogs,fee,profit,cash,on,way,assets,miss};
+ return {seed:a.seed,day:a.day+1,cash,on,way,assets,miss:a.miss+miss,profit:a.profit+profit,history:a.history.concat(row)}
+}
+function plan(v,ai=true){
+ let budget=Math.max(0,v.cash);
+ const price=[],qty=[],details=[];
+ items.forEach((p,i)=>{
+ let mean=p.avg;
+ if(ai)for(const h of v.history)mean=.75*mean+.25*h.demand[i]/(h.factor[i]*response(p,h.price[i]));
+ let best=-1,r=p.base;
+ if(ai)for(let t=p.min;t<=p.max;t+=50){
+ const gain=(t-p.cost)*Math.min(v.on[i],mean*v.factor[i]*response(p,t));
+ if(gain>best){best=gain;r=t}
+ }
+ if(!v.on[i])r=p.base;
+ const today=mean*v.factor[i]*response(p,r),pos=v.on[i]+v.way[i];
+ const target=ai?Math.ceil(Math.min(v.on[i],today)+1.35*mean):p.S;
+ const want=ai||pos<=p.s?Math.max(0,target-pos):0;
+ const q=Math.min(60,want,Math.floor(budget/p.cost));budget-=q*p.cost;
+ price.push(r);qty.push(q);details.push({mean,today,target,pos,want})
+ });
+ return {price,qty,details}
+}
+function decision(v,ai){const {price,qty}=plan(v,ai);return {price,qty}}
+function pair(a,b,shock,x){
+ const v=open(b,shock);return [settle(a,shock,x),settle(b,shock,decision(v,false))]
+}
+function restore(data){
+ check(data&&data.version===1&&Array.isArray(data.actions)&&data.actions.length<=30);
+ let a=start(data.seed),b=start(data.seed);
+ for(const {shock,price,qty} of data.actions)[a,b]=pair(a,b,shock,{price,qty});
+ return [a,b]
+}
+function parse(v,str){check(typeof str==="string"&&str.length<=2048,"输入过长");let x;
+ try{x=JSON.parse(str)}catch{throw Error("请粘贴纯 JSON，去掉代码围栏和说明")}
+ check((str.match(/:/g)||[]).length===2,"字段重复或多余");validate(v,x);return x}
+return {items,initial,fee,start,open,validate,settle,plan,decision,pair,restore,parse,sum,value}
+})();
+</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),{items,sum,value}=Game,each=f=>items.map(f),rep=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join("");
+const yen=n=>(n<0?"−":"")+"¥"+(Math.abs(n)/100).toFixed(2),signed=n=>(n>0?"+":"")+yen(n),pad=n=>String(n).padStart(2,"0");
+function drawShop(v){
+ const hot=v.weather==="高温",rain=v.weather==="雨天";
+ const rect=(x,y,w,h,c,r=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}" rx="${r}"/>`;
+ const group=(x,y,k,s)=>`<g transform="matrix(1 ${k} 0 1 ${x} ${y})">${s}</g>`;
+ const box=(x,y,w,d,h,front,side,top)=>`<g transform="translate(${x} ${y})"><path fill="#28413a" opacity=".16" d="M0 0l${w} ${w*.42} ${d+12} ${-d*.42} -${w} ${-w*.42}Z"/><path fill="${front}" d="M0 0v-${h}l${w} ${w*.42}v${h}Z"/><path fill="${side}" d="M${w} ${w*.42}v-${h}l${d} ${-d*.42}v${h}Z"/><path fill="${top}" d="M0 -${h}l${d} ${-d*.42} ${w} ${w*.42} -${d} ${d*.42}Z"/></g>`;
+ function products(i,n,cols){
+ return rep(Math.min(n,cols*3),j=>{
+ const x=6+j%cols*13,y=-5-Math.floor(j/cols)*23;
+ return `<g transform="translate(${x} ${y})">${[
+ rect(2,-17,6,4,"#ea9447",1)+rect(0,-14,10,14,j%3?"#34917a":"#d69c36",3)+rect(0,-10,10,6,"#fff2b4")+rect(2,-13,1,10,"white"),
+ '<path d="M0 0Q-2-2 4-13Q6-17 8-12L12-2Q13 1 0 0" fill="#fff5d8" stroke="#d89e54"/><path fill="#234945" d="M3 0v-7h6v7"/>',
+ '<path fill="#fffef0" d="M0 0v-13l3-4h6l2 4V0Z"/><path fill="#6398cc" d="M0-13l3-5h6l2 5ZM0-9h11v7H0Z"/><circle cx="5" cy="-6" r="2" fill="white"/>'][i]}</g>`
+ })
+ }
+ function shelf(x,y,i,cols){
+ const w=cols*13+9;
+ return box(x,y,w,24,81,"#315450","#45695f","#fff2c9")+group(x,y,.42,rect(3,-77,w-6,73,"#294544")+rep(3,j=>rect(2,-5-j*23,w-4,4,"#e7c490")+rect(10,-5-j*23,12,3,"#fffce8"))+products(i,v.on[i],cols)+rect(0,-85,w,13,items[i].color)+`<text x="${w/2}" y="-75" fill="white" font-size="10" text-anchor="middle" font-weight="bold">${items[i].name}</text>`)
+ }
+ function person(x,y,hair,coat,hat){
+ return `<g transform="translate(${x} ${y})"><ellipse rx="19" ry="6" fill="#28473d" opacity=".2"/><path stroke="#253d43" stroke-width="8" stroke-linecap="round" d="M-6-20V-3h-3M6-20V-3h3"/><path fill="${coat}" d="M-14-17Q-19-46 0-45T14-17Q0-12-14-17"/><path stroke="#ffc58e" stroke-width="7" stroke-linecap="round" d="M-14-33l-3 12m31-12 3 12"/><circle cy="-54" r="15" fill="#ffca99"/><path fill="${hair}" d="M-16-50Q-21-73 0-72Q20-72 16-49L8-60Q-4-53-12-56L-13-48Z"/><path stroke="#333d38" stroke-width="3" d="M-7-53v4m11-4v4"/><path stroke="#a95e46" fill="none" d="M-5-46q3 3 6 0"/>${hat?'<path fill="#198273" d="M-17-61q0-16 17-15t17 16Z"/><path stroke="#fcb54b" stroke-width="5" stroke-linecap="round" d="M-20-60h32"/><path fill="#fff9d9" d="M-10-41l9 10 9-10ZM3-29h8v5H3Z"/>':""}</g>`
+ }
+ $("art").innerHTML=`<span class="tag">● ${v.day>30?"已打烊":"拾光 · 营业中"}</span><svg viewBox="0 -7 640 387" role="img" aria-label="拾光便利店剖面，货架随库存变化">
+ <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="${rain?"#94b0c1":hot?"#ffce87":"#9ed9d9"}"/><stop offset="1" stop-color="#fff2ce"/></linearGradient><linearGradient id="tile" x2=".8" y2="1"><stop stop-color="#dac4a2"/><stop offset="1" stop-color="#fff1cc"/></linearGradient></defs>
+ ${rect(0,0,640,380,"url(#sky)")}
+ <circle cx="547" cy="44" r="${hot?33:23}" fill="#fff4ad" opacity="${rain?0:1}"/>
+ <g fill="#fff" opacity=".63"><path d="M67 77q1-17 26-15 21-38 51-7 24-3 28 21Z"/><path d="M396 46q3-11 16-10 10-23 29-5 18-2 20 15Z"/></g>
+ <g opacity=".46">${rep(13,i=>rect(i*52,75+i*47%62,49,126,"#81aeaa",3)+rep(4,j=>rect(i*52+8+j*10,86+i*47%62,6,15,"#fefada")))}</g>
+ <path fill="#92b8a3" d="M0 144L320 79 640 157V380H0Z"/><path fill="#c7d1ba" d="M0 191L310 73 640 200V320L475 380H130L0 323Z"/>
+ <path fill="#6e9182" opacity=".6" d="M18 250L325 122 634 245 335 376Z"/>
+ ${box(44,247,264,264,15,"#b58262","#96684f","url(#tile)")}
+ <g stroke="#b3916b" stroke-width="1" opacity=".32">${rep(11,i=>`<path d="M${44+i*24} ${232+i*10.08}l264-110.88M${44+i*24} ${232-i*10.08}l264 110.88"/>`)}</g>
+ ${group(44,232,-.42,rect(0,-114,264,114,"#ffe5b8")+rect(0,-34,264,34,"#71b5a2")+rect(0,-7,264,7,"#377565")+rect(10,-94,108,80,"#fffdf0")+rect(15,-89,98,70,"#87c8ca")+rep(3,j=>rect(15+j*47,-89,4,70,"#fffce8"))+'<path fill="#fff" opacity=".32" d="M20-27l44-62h18L38-27Zm30 0 44-62h7L57-27Z"/>'+rect(132,-90,59,48,"#dc743f",2)+rect(136,-86,51,40,"#ffb856")+'<text x="161" y="-65" text-anchor="middle" font-size="17" font-weight="bold" fill="#903c26">新品</text><path stroke="white" stroke-width="3" d="M143-56h35"/>'+rect(203,-90,42,52,"#fff9e7")+'<circle cx="224" cy="-69" r="13" fill="#f3a256"/><path stroke="#369180" stroke-width="4" d="M211-48h27"/>')}
+ ${group(308,121,.42,rect(0,-114,264,114,"#f0c696")+rect(0,-107,264,13,"#137263")+rect(0,-93,264,5,"#f39448")+rect(0,-14,264,14,"#326c64")+rep(4,j=>rect(9+j*65,-105,47,6,"#fffacc",3)))}
+ ${group(39,234,-.42,rect(0,-125,269,30,"#10574f",2)+rect(0,-96,269,5,"#ffbd57")+'<text x="134" y="-103" fill="#fff8db" text-anchor="middle" font-weight="900" font-size="20" letter-spacing="4">拾光便利店</text>'+rep(18,j=>rect(j*14.94,-92,15,12,j%2?"#fff4d2":"#e77642",3))+rect(0,-83,8,83,"#24695c"))}
+ ${shelf(282,141,0,6)}${shelf(370,178,1,6)}${shelf(458,215,2,6)}
+ ${person(165,213,"#46382b","#137764",true)}
+ ${box(97,227,102,39,40,"#278471","#185847","#ffdc9b")}
+ ${group(97,227,.42,rect(0,-37,102,6,"#ffab4e")+rect(0,-30,102,3,"#fff3cb")+'<text x="51" y="-9" text-anchor="middle" fill="#fff9d8" font-size="13" font-weight="bold">CHECK OUT</text>')}
+ ${box(121,222,27,17,9,"#45605a","#29443f","#edf2da") }${group(127,212,.42,rect(0,-19,26,20,"#193e39",3)+rect(3,-16,20,12,"#a8dbbc"))}
+ ${person(267,258,"#503b35","#f6924c",false)}
+ ${box(309,290,72,58,36,"#c87c41","#a95d39","#ffe1a6")}
+ ${group(309,290,.42,rect(4,-30,64,23,"#fff2cc",2)+'<text x="36" y="-14" fill="#156958" text-anchor="middle" font-size="12" font-weight="bold">今日精选</text>')}
+ ${rep(3,i=>group(315+i*14,249-i*6,.42,products(i,Math.min(v.on[i],4),4)))}
+ ${rep(2,j=>`<g transform="translate(${j?568:45} ${j?288:280})"><ellipse rx="30" ry="10" fill="#58796b" opacity=".35"/><path d="M-17-27h34L12 0h-24Z" fill="#cc754c"/><path stroke="#80593d" stroke-width="8" d="M0-22v-42"/><circle cy="-64" r="28" fill="#287563"/><circle cx="-12" cy="-74" r="23" fill="#47986e"/><circle cx="3" cy="-88" r="17" fill="#8abc6e"/></g>`)}
+ ${rain?rep(96,i=>`<path stroke="#fff" opacity=".55" stroke-width="2" d="M${i*193%640} ${i*71%380}l-4 10"/>`):""}
+ </svg>`
+}
+const KEY="bizArena.shiguang.v1";
+let a=Game.start(20261225),b=Game.start(a.seed),mode="manual",v,locked=false,storageError=false;
+function snapshot(){return {version:1,seed:a.seed,actions:a.history.map(({shock,price,qty})=>({shock,price,qty}))}}
+function save(){
+ try{localStorage.setItem(KEY,JSON.stringify(snapshot()));storageError=false}catch{storageError=true}
+ $("save").textContent=storageError?"仅本次有效":"进度已保存"
+}
+try{let data=localStorage.getItem(KEY);if(data)[a,b]=Game.restore(JSON.parse(data));$("save").textContent=data?"已恢复进度":"按日保存"}catch{storageError=true;$("save").textContent="未恢复存档"}
+function modal(title,html){
+ $("title").textContent=title;$("body").innerHTML=html;
+ if(!$("modal").open)$("modal").showModal()
+}
+$("close").onclick=()=>$("modal").close();
+function read(){
+ const price=[],qty=[];
+ items.forEach((p,i)=>{
+ const r=$("p"+i).value,q=$("q"+i).value;
+ if(!/^(0|[1-9]\d?)(\.\d{1,2})?$/.test(r)||!/^(0|[1-9]\d?)$/.test(q))throw Error("售价最多两位小数，补货请填非负整数");
+ price.push(Math.round(Number(r)*100));qty.push(Number(q))
+ });
+ const x={price,qty};Game.validate(v,x);return x
+}
+function bill(){
+ if(a.day>30)return;
+ try{
+ const x=read(),cost=value(x.qty);
+ $("spend").textContent=yen(cost);$("left").textContent=yen(a.cash-cost);
+ $("msg").className="green";$("msg").textContent=v.cash<0?"现金为负，只能零采购。可继续卖货或重开。":mode==="ani"?"Ani 已预填，核对后再结算。":v.delay?"延迟生效，原在途今天不可售。":"售价单位为元，补货按件。缺货会损失销量。";
+ $("go").disabled=locked
+ }catch(e){$("spend").textContent=$("left").textContent="—";$("msg").className="bad";$("msg").textContent=e.message;$("go").disabled=true}
+}
+function mark(){
+ $("manual").className=mode==="manual"?"on":"";$("auto").className=mode==="auto"?"on":"";$("ani").className=mode==="ani"?"on":"";
+ $("reason").textContent=mode==="auto"?"本地算法，未接大模型 · 已按预计毛利选价，改任一栏即可接管。":mode==="ani"?"外部建议 · 只预填本日，改任一栏即可接管。":"修改售价和补货量，或点「自动店长」试算。可随时接管。"
+}
+function fill(x){
+ items.forEach((p,i)=>{$("p"+i).value=(x.price[i]/100).toFixed(2);$("q"+i).value=x.qty[i]});mark();bill()
+}
+function compare(){
+ $("compare").innerHTML=`<table><tr><th>截至第 ${a.day-1} 天</th><th>净资产</th><th>累计利润</th><th>缺货</th></tr>${[a,b].map((z,i)=>`<tr><td>${i?"固定规则":"拾光"}</td><td><b>${yen(z.assets)}</b></td><td>${signed(z.profit)}</td><td>${z.miss} 件</td></tr>`).join("")}</table>`;
+ const series=[a,b].map(z=>[Game.start(z.seed).assets,...z.history.map(h=>h.assets)]),all=series.flat(),lo=Math.min(...all)-3000,hi=Math.max(...all)+3000,X=i=>68+i*14,Y=n=>110-(n-lo)/(hi-lo)*94;
+ $("chart").innerHTML=`<svg viewBox="0 0 505 138" role="img" aria-label="净资产折线图，单位元"><g fill="#69817a" font-size="12">${rep(3,i=>`<path d="M68 ${16+47*i}H488" stroke="#dde4db"/><text x="60" y="${20+47*i}" text-anchor="end">${Math.round((hi-(hi-lo)*i/2)/100)}</text>`)}${rep(7,i=>`<text x="${X(i*5)}" y="131" text-anchor="middle">${i*5}</text>`)}</g>${series.map((s,i)=>`<polyline points="${s.map((n,k)=>X(k)+","+Y(n)).join(" ")}" fill="none" stroke="${i?"#d28b3b":"#138071"}" stroke-width="${i?2:3}" stroke-dasharray="${i?"6 4":"none"}"/><circle cx="${X(s.length-1)}" cy="${Y(s.at(-1))}" r="${i?2:5}" fill="${i?"#e39b45":"#138071"}"/>`).join("")}</svg>`
+}
+const eventName=h=>h.weather+(h.market?" · 集市日":"")+(h.delay?" · 延迟":"");
+function render(preserve=false){
+ const last=a.history.at(-1),done=a.day>30;
+ v=done?{...a,weather:last.weather,market:last.market,delay:last.delay}:Game.open(a,$("shock").value);
+ $("day").innerHTML=done?"30 天已完成":`第 <b>${pad(a.day)}</b> <small>/ 30 天</small>`;
+ $("weather").textContent=eventName(v);$("weather").style.background=v.weather==="雨天"?"#d5e5f1":"#ffe3ac";
+ $("track").innerHTML=rep(30,i=>`<i class="${i+1<a.day?"past":i+1===a.day?"now":""}"></i>`);
+ $("seed").textContent="SEED "+a.seed;
+ $("metrics").innerHTML=[["现金余额",a.cash],["现货成本",value(v.on)],["在途成本",value(v.way)],["净资产",a.assets],["累计利润",a.profit]].map(([k,n],i)=>`<div><small>${k}</small><b class="${n<0?"bad":i>=3?"green":""}">${i===4?signed(n):yen(n)}</b></div>`).join("");
+ drawShop(v);
+ $("summary").innerHTML=last?`<b>第 ${last.day} 天结算 · ${eventName(last)}</b><p>售出 ${sum(last.sold)} 件　营收 ${yen(last.sales)}　利润 ${signed(last.profit)}　缺货 ${last.miss} 件</p>`:"<b>开店第一天 · 目标是第 30 天净资产领先</b><p>先看天气，再定价、补货。冰茶在高温天更畅销，集市日全店客流增加。</p>";
+ const old=preserve?each((p,i)=>[$("p"+i).value,$("q"+i).value]):null;
+ $("goods").innerHTML=each((p,i)=>`<tr><td><b><i class="dot" style="background:${p.color}"></i>${p.name}</b><small>${yen(p.cost)}</small></td><td>${v.on[i]}</td><td>${v.way[i]}</td><td><input id="p${i}" aria-label="${p.name}售价" inputmode="decimal"><small>${p.min/100}–${p.max/100}</small></td><td><input id="q${i}" aria-label="${p.name}补货" inputmode="numeric"><small>0–60 件</small></td></tr>`).join("");
+ for(const id of ["manual","auto","ani","shock","fast","why"])$(id).disabled=done;
+ $("hint").textContent=done?"最后一批在途按成本计入净资产。":"确认后先扣采购款 → 现货销售 → 扣 ¥60 日费。新货明早到，遇延迟顺延。";
+ $("go").textContent=done?"查看结局 →":`结算第 ${a.day} 天 →`;
+ $("go").disabled=locked;
+ if(done){
+ fill(last);document.querySelectorAll("#goods input").forEach(el=>el.disabled=true);
+ $("reason").textContent="已打烊 · 表中保留第 30 天定价与采购，库存为闭店数。";
+ $("spend").textContent=yen(last.bill);$("left").textContent=yen(last.cash-last.sales+last.fee);
+ $("msg").textContent="可打开账本回放，或导出完整经营记录。"
+ }else if(old&&mode!=="auto"){
+ old.forEach(([r,q],i)=>{$("p"+i).value=r;$("q"+i).value=q});mark();bill()
+ }else fill(mode==="auto"?Game.decision(v,true):{price:last?.price||each(p=>p.base),qty:[0,0,0]});
+ compare()
+}
+$("goods").oninput=()=>{mode="manual";mark();bill()};
+$("manual").onclick=()=>{mode="manual";mark();bill()};
+$("auto").onclick=()=>{mode="auto";fill(Game.decision(v,true))};
+$("shock").onchange=()=>{if(mode==="ani")mode="manual";render(true)};
+function end(){
+ const diff=a.assets-b.assets;
+ modal("拾光 · 月末结算",`<h3>${diff>0?"领先固定规则":diff<0?"落后固定规则":"与固定规则持平"} ${yen(Math.abs(diff))}</h3><p>最终净资产 <b>${yen(a.assets)}</b>，累计利润 ${signed(a.profit)}，缺货 ${a.miss} 件。</p><p>现金 ${yen(a.cash)} ＋ 现货 ${yen(value(a.on))} ＋ 在途 ${yen(value(a.way))}</p>${$("compare").innerHTML}<button id="review">逐日复盘</button><button id="download">导出 JSON</button>
+`);
+ $("review").onclick=()=>ledger(29);$("download").onclick=download
+}
+function advance(fast){
+ if(locked||a.day>30)return;
+ let x=fast?Game.decision(v,true):read(),shock=v.shock;
+ locked=true;
+ do{
+ [a,b]=Game.pair(a,b,shock,x);shock="normal";
+ if(!fast||a.day>30)break;
+ x=Game.decision(Game.open(a,shock),true)
+ }while(true);
+ if(mode==="ani")mode="manual";
+ $("shock").value="normal";save();render();
+ if(a.day>30)end();
+ setTimeout(()=>{locked=false;if(a.day>30)$("go").disabled=false;else bill()},550)
+}
+$("go").onclick=()=>{if(locked)return;if(a.day>30)end();else advance(false)};
+$("fast").onclick=()=>{
+ modal("自动经营至第 30 天？","<p>本地算法，未接大模型。将从今天起重新决策，替换当前预填内容。保留今天选择的冲击，之后使用自然场景。</p><button class='primary' id='run'>确认跑完</button>");
+ $("run").onclick=()=>{$("modal").close();advance(true)}
+};
+$("why").onclick=()=>{
+ const {price,qty,details}=Game.plan(v);
+ modal("自动店长 · 决策依据",`<p>本地算法，未接大模型。用过去 ${a.history.length} 天的需求修正基础估计，首日从 15、12、10 件起步。以下是本地建议，独立于手动或 Ani 预填。</p>${each((p,i)=>{
+ const d=details[i];return `<h3>${p.name}　${yen(price[i])} · 补 ${qty[i]} 件</h3><p>基础估计 ${d.mean.toFixed(1)} × 今日系数 ${v.factor[i].toFixed(2)}，考虑售价后预计需求 ${d.today.toFixed(1)} 件。库存位置 ${d.pos}，目标 ${d.target}。${d.want>qty[i]?"受预算或单品上限限制。":""}</p>`
+ }).join("")}<p>每 0.50 元试一个价格，取预计当日毛利最高者，无货沿用参考价。目标覆盖预计可售量和 1.35 倍基础需求，在途也抵扣补货量。</p><button id="apply" class="primary">应用本地建议</button>`);
+ $("apply").onclick=()=>{$("modal").close();$("auto").onclick()}
+};
+function publicPrompt(){
+ const state={day:v.day,weather:v.weather,market:v.market,delay:v.delay,cash:v.cash,fee:Game.fee,goods:each((p,i)=>({name:p.name,cost:p.cost,min:p.min,max:p.max,base:p.base,avg:p.avg,factor:v.factor[i],on:v.on[i],way:v.way[i]})),history:v.history.map(({day,price,demand,sold,factor})=>({day,price,demand,sold,factor}))};
+ return '你是拾光便利店店长。经营30天，最大化期末现金加现货和在途成本。仅用下方公开数据决策，所有金额均为分。按冰茶、饭团、牛奶顺序只返回 JSON，格式 {"price":[600,900,750],"qty":[10,8,6]}。price 是 min 到 max 的整数分，qty 每项为0到60的整数件，采购总成本不得超过当前可用现金（欠款时只能补0）。先采购扣款，再用现货销售，再扣日费。新货次日到，延迟则顺延。on 现货，way 滞留在途，avg 基础日需求，factor 今日系数，需求随售价相对 base 上升而降低。history 为已结束日期的实际需求与销售。\n'+JSON.stringify(state)
+}
+$("ani").onclick=()=>{
+ modal("Ani · 手动获取建议",`<p>复制公开状态到 Ani 对话，粘回纯 JSON。页面不会联网或自动发送。</p><textarea id="prompt" rows="5" readonly aria-label="当日提示"></textarea><button id="copy">复制提示与状态</button><p>按冰茶、饭团、牛奶顺序，价格用整数分。示例可直接试填。</p><textarea id="answer" rows="3" aria-label="模型回复"></textarea><div class="bad" id="error" role="alert"></div><button id="prefill" class="primary">校验并预填</button>`);
+ $("prompt").value=publicPrompt();$("answer").value=JSON.stringify(Game.decision(v,true));
+ $("copy").onclick=async()=>{
+ const t=$("prompt"),btn=$("copy");t.focus();t.select();
+ try{await navigator.clipboard.writeText(t.value);btn.textContent="已复制"}catch{let ok=false;try{ok=document.execCommand("copy")}catch{}btn.textContent=ok?"已复制":"已选中，请手动复制"}
+ };
+ $("prefill").onclick=()=>{try{const x=Game.parse(v,$("answer").value);mode="ani";fill(x);$("modal").close()}catch(e){$("error").textContent=e.message}}
+};
+function ledger(i){
+ if(!a.history.length){modal("逐日账本","<p>完成首次结算后，可在这里逐日回放。</p>");return}
+ const h=a.history[i],r=b.history[i];
+ modal("逐日回放 · 第 "+h.day+" 天",`<div id="loglist">${a.history.map((z,j)=>`<button data-day="${j}" class="${j===i?"selected":""}">${pad(z.day)}</button>`).join("")}</div>
+ <p>${eventName(h)} · ${["自然场景","手动高温","手动延迟"][["normal","hot","delay"].indexOf(h.shock)]}</p>
+ <div class="scroll"><table><tr><th>商品</th><th>开门</th><th>售价</th><th>采购</th><th>需求</th><th>卖出</th><th>余货</th><th>在途</th></tr>${each((p,j)=>`<tr><td>${p.name}</td><td>${h.opening[j]}</td><td>${yen(h.price[j])}</td><td>${h.qty[j]}</td><td>${h.demand[j]}</td><td>${h.sold[j]}</td><td>${h.on[j]}</td><td>${h.way[j]}</td></tr>`).join("")}</table></div>
+ <p>现金 ${yen(a.history[i-1]?.cash??Game.initial)} − 采购 ${yen(h.bill)} ＋ 销售 ${yen(h.sales)} − 日费 ¥60 ＝ ${yen(h.cash)}</p>
+ <p>销售 ${yen(h.sales)} − 已售成本 ${yen(h.cogs)} − 日费 ¥60 ＝ 利润 ${signed(h.profit)}</p>
+ <p>本店净资产 ${yen(h.assets)} · 缺货 ${h.miss} 件<br>固定规则 ${yen(r.assets)} · 缺货 ${r.miss} 件 · 当日利润 ${signed(r.profit)}</p>`);
+ $("loglist").onclick=e=>{if(e.target.dataset.day!==undefined)ledger(Number(e.target.dataset.day))}
+}
+$("ledger").onclick=()=>ledger(a.history.length-1);
+$("help").onclick=()=>modal("拾光开店指南",`<h3>30 天后，比较净资产</h3><p>初始现金 ¥600，另有现货。净资产 = 现金 + 现货成本 + 在途成本。现金减少可能只是进了货。累计利润等于净资产增量。</p><h3>一天怎么过</h3><p>① 早上先收货。供应商延迟会让原在途继续等待。场景选择只影响当天，可能与自然事件叠加。</p><p>② 改售价和补货，或选自动店长。确认结算立即扣采购款，新货明早才可卖。采购不能透支。</p><p>③ 高价压低需求，高温利好冰茶，雨天客流减少，集市日需求增加 35%。卖出时才计成本，缺货不补卖。闭店扣 ¥60，可欠费，现金为负只能零采购。</p><h3>接管与复盘</h3><p>自动店长是本地算法，未接大模型。开启后每天预填，改表格即接管。Ani 仅支持手动复制粘贴。固定规则以 ¥6、¥9、¥7.5 销售，按库存位置 ≤ 14、11、9 时分别补到 38、30、25。</p><p>每次结算保存，不保存草稿。浏览器禁用存储时请在关闭前导出。账本可按天回放，重开时用相同种子和冲击可复现同一环境。</p>`);
+$("reset").onclick=()=>{
+ modal("确认重新开店？",`<p>当前经营记录会被替换，可先导出。沿用种子可重试相同自然场景。</p><label>种子 <input inputmode="numeric" id="newseed" value="${a.seed}"></label><p id="error" class="bad"></p><button id="restart" class="primary">确认重开</button><button id="download">先导出</button>`);
+ $("download").onclick=download;
+ $("restart").onclick=()=>{
+ const s=$("newseed").value;if(!/^[1-9]\d{0,8}$/.test(s)){$("error").textContent="请填 1 至 999999999 的整数";return}
+ a=Game.start(Number(s));b=Game.start(a.seed);mode="manual";$("shock").value="normal";$("modal").close();save();render()
+ }
+};
+function download(){
+ const data={...snapshot(),unit:"分",items:items.map(p=>p.name),shop:a.history,baseline:b.history};
+ const link=document.createElement("a"),url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));
+ link.href=url;link.download="BizArena-"+a.seed+"-D"+(a.day-1)+".json";document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),3000)
+}
+$("export").onclick=download;
+render();
+</script></html>
